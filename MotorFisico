@@ -1,0 +1,9 @@
+# Dentro de tu bucle principal
+for i in range(len(particulas)):
+    for j in range(i + 1, len(particulas)):
+        p1 = particulas[i]
+        p2 = particulas[j]
+        # Si chocan, llamar a una función de rebote
+        dist = np.linalg.norm(p1.pos - p2.pos)
+        if dist < p1.radio + p2.radio:
+            resolver_colision(p1, p2)

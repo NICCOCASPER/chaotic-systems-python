@@ -1,0 +1,17 @@
+class Boton:
+    def __init__(self, x, y, ancho, alto, texto, color):
+        self.rect = pygame.Rect(x, y, ancho, alto)
+        self.texto = texto
+        self.color = color
+        self.fuente = pygame.font.SysFont("Arial", 20)
+
+    def dibujar(self, pantalla):
+        # Dibujamos el rectángulo del botón
+        pygame.draw.rect(pantalla, self.color, self.rect, border_radius=5)
+        # Renderizamos el texto
+        img_texto = self.fuente.render(self.texto, True, (255, 255, 255))
+        pantalla.blit(img_texto, (self.rect.x + 10, self.rect.y + 10))
+
+    def es_clicado(self, pos_raton):
+        # Comprueba si el ratón está sobre el botón cuando haces clic
+        return self.rect.collidepoint(pos_raton)
